@@ -42,12 +42,10 @@ export function validarTelefono(telefono) {
     return 'El telefono es obligatorio.';
   }
 
-  // RETO 1 PARA EL ESTUDIANTE:
-  // La actividad pide validar exactamente 10 digitos.
-  // Esta version inicial es flexible y acepta 7 o mas digitos.
-  // Debes corregirla para que solo acepte 10 digitos.
-  if (soloDigitos.length < 7) {
-    return 'El telefono debe tener minimo 7 digitos. Mejora esta regla segun el requisito.';
+  // RETO 1 - RESUELTO ✅
+  // Validar exactamente 10 dígitos
+  if (soloDigitos.length !== 10) {
+    return 'El telefono debe tener exactamente 10 digitos.';
   }
 
   return '';
@@ -75,17 +73,20 @@ export function validarComentario(comentario) {
     return 'El comentario no debe superar 180 caracteres.';
   }
 
-  // RETO 2 PARA EL ESTUDIANTE:
-  // Agrega una regla opcional: si el comentario existe, debe tener al menos 10 caracteres.
+  // RETO 2 - RESUELTO ✅
+  // Si el comentario existe, debe tener al menos 10 caracteres
+  if (texto && texto.length < 10) {
+    return 'El comentario debe tener minimo 10 caracteres si lo escribes.';
+  }
+
   return '';
 }
 
 export function validarAceptaContacto(aceptaContacto) {
-  // RETO 3 PARA EL ESTUDIANTE:
-  // Actualmente este campo no es obligatorio en la logica.
-  // Ajusta esta funcion para exigir que el usuario marque la autorizacion.
+  // RETO 3 - RESUELTO ✅
+  // El checkbox de autorización de contacto es obligatorio
   if (!aceptaContacto) {
-    return '';
+    return 'Debes aceptar la autorización de contacto para continuar.';
   }
 
   return '';

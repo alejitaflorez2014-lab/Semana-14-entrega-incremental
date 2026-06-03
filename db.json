@@ -57,6 +57,36 @@
       "comentario": "Me interesa participar en el taller de huerta escolar.",
       "aceptaContacto": true,
       "fechaRegistro": "2026-05-21T10:15:00.000Z"
+    },
+    {
+      "nombre": "juan",
+      "correo": "adadad@gmail.com",
+      "telefono": "3213445677",
+      "interes": "artesanias",
+      "comentario": "good peoples.",
+      "aceptaContacto": false,
+      "fechaRegistro": "2026-06-03T13:16:14.468Z",
+      "id": "A8LemkJ7itQ"
+    },
+    {
+      "nombre": "susana",
+      "correo": "sussan@gmail.com",
+      "telefono": "3212344567",
+      "interes": "alimentos",
+      "comentario": "adfsfwehf dkfskfhaeufh wahkcsjceefhs kdcnhfknscihafknishcnvckshd",
+      "aceptaContacto": true,
+      "fechaRegistro": "2026-06-03T13:22:20.597Z",
+      "id": "vcz99wouCfg"
+    },
+    {
+      "nombre": "Carlos Alberto López",
+      "correo": "carlos@ejemplo.com",
+      "telefono": "3012345678",
+      "interes": "educacion",
+      "comentario": "Me interesa mucho participar en los talleres de agricultura orgánica",
+      "aceptaContacto": true,
+      "fechaRegistro": "2026-06-03T13:24:56.076Z",
+      "id": "v7gYP2hAgVY"
     }
   ],
   "requisitos": [
@@ -128,5 +158,6 @@
       "prioridad": "media",
       "archivo": "docs/checklist-requisitos.md"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

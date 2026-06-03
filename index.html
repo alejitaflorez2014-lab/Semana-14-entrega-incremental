@@ -3,167 +3,372 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Entrega incremental Semana 14: mejora de usabilidad, accesibilidad, diseno, estructura y optimizacion con JSON Server." />
-    <title>Feria Rural Digital | Semana 14</title>
+    <meta name="description" content="Entrega incremental Semana 14: Mejora funcional de un sitio web con JSON Server. Validación, persistencia de datos, panel de resultados y documentación completa." />
+    <meta name="theme-color" content="#165a3d" />
+    <title>Feria Rural Digital | Semana 14 - Entrega Incremental</title>
   </head>
   <body>
     <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
 
-    <header class="app-header" role="banner">
-      <nav class="navbar navbar-expand-lg navbar-dark container py-3" aria-label="Navegacion principal">
-        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#inicio" aria-label="Inicio Feria Rural Digital">
-          <i class="bi bi-flower1" aria-hidden="true"></i>
-          Feria Rural Digital
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu de navegacion">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="menuPrincipal">
-          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-            <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
-            <li class="nav-item"><a class="nav-link" href="#registro">Registro</a></li>
-            <li class="nav-item"><a class="nav-link" href="#panel">Panel</a></li>
-            <li class="nav-item"><a class="nav-link" href="#requisitos">Checklist</a></li>
-          </ul>
+    <header class="app-header sticky-top shadow-sm" role="banner" style="backdrop-filter: blur(10px); background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));">
+      <nav class="navbar navbar-expand-lg navbar-dark py-3" aria-label="Navegación principal del sitio">
+        <div class="container-lg">
+          <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#inicio" aria-label="Volver al inicio">
+            <div style="width: 2.5rem; height: 2.5rem; background: rgba(255,255,255,0.15); border-radius: 0.8rem; display: grid; place-items: center;">
+              <i class="bi bi-flower1 fs-5" aria-hidden="true" style="color: var(--color-accent);"></i>
+            </div>
+            <span class="d-none d-sm-inline">Feria Rural</span>
+          </a>
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú de navegación">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menuPrincipal">
+            <ul class="navbar-nav ms-auto gap-1">
+              <li class="nav-item">
+                <a class="nav-link rounded-pill px-3 py-2 d-flex align-items-center gap-2" href="#productos">
+                  <i class="bi bi-boxes" aria-hidden="true"></i>
+                  <span class="d-none d-md-inline">Productos</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link rounded-pill px-3 py-2 d-flex align-items-center gap-2" href="#registro">
+                  <i class="bi bi-clipboard-check" aria-hidden="true"></i>
+                  <span class="d-none d-md-inline">Registro</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link rounded-pill px-3 py-2 d-flex align-items-center gap-2" href="#panel">
+                  <i class="bi bi-graph-up" aria-hidden="true"></i>
+                  <span class="d-none d-md-inline">Panel</span>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link rounded-pill px-3 py-2 d-flex align-items-center gap-2" href="#requisitos">
+                  <i class="bi bi-list-check" aria-hidden="true"></i>
+                  <span class="d-none d-md-inline">Checklist</span>
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </nav>
     </header>
 
     <main id="contenido-principal">
-      <section id="inicio" class="hero-section" aria-labelledby="titulo-principal">
-        <div class="container py-5">
-          <div class="row align-items-center g-4">
-            <div class="col-lg-7">
-              <p class="eyebrow mb-2">Semana 14 | Entrega incremental</p>
-              <h1 id="titulo-principal" class="display-5 fw-bold">Mejora funcional de un sitio web con JSON Server</h1>
-              <p class="lead mt-3">
-                En este reto vas a mejorar una aplicacion web realista: validaras datos, guardaras registros en una API local, actualizaras un panel y demostraras tus pruebas.
+      <section id="inicio" class="hero-section position-relative overflow-hidden py-5" aria-labelledby="titulo-principal">
+        <div class="container-lg py-lg-5">
+          <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-6 position-relative z-2">
+              <div class="mb-3 d-inline-block">
+                <span class="badge bg-light text-dark fw-bold rounded-pill px-3 py-2">
+                  <i class="bi bi-calendar3 me-2" aria-hidden="true"></i>Semana 14 | Entrega Incremental
+                </span>
+              </div>
+              <h1 id="titulo-principal" class="display-4 fw-900 mb-4" style="line-height: 1.15; letter-spacing: -0.02em;">
+                Mejora funcional de un sitio web con <span style="background: linear-gradient(135deg, var(--color-accent), #f5b962); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">JSON Server</span>
+              </h1>
+              <p class="fs-5 mb-4 opacity-90" style="line-height: 1.65;">
+                En este reto vas a mejorar una aplicación web realista: <strong>validarás datos</strong>, <strong>guardarás registros</strong> en una API local, <strong>actualizarás un panel</strong> y <strong>demostrarás tus pruebas</strong> con evidencias.
               </p>
-              <div class="d-flex flex-wrap gap-2 mt-4">
-                <a href="#registro" class="btn btn-light btn-lg">Registrar visitante</a>
-                <a href="#requisitos" class="btn btn-outline-light btn-lg">Ver checklist</a>
+              <div class="d-flex flex-column flex-sm-row gap-3 mt-5">
+                <a href="#registro" class="btn btn-light btn-lg fw-bold shadow-sm" style="min-width: 220px; border-radius: 1rem;">
+                  <i class="bi bi-person-plus me-2" aria-hidden="true"></i>Registrar Visitante
+                </a>
+                <a href="#requisitos" class="btn btn-outline-light btn-lg fw-bold" style="border-width: 2px; border-radius: 1rem;">
+                  <i class="bi bi-clipboard-list me-2" aria-hidden="true"></i>Ver Checklist
+                </a>
               </div>
             </div>
-            <div class="col-lg-5">
-              <div class="hero-card" role="note" aria-label="Resumen del reto">
-                <h2 class="h4">Tu incremento semanal</h2>
-                <ul class="list-unstyled mb-0 task-list">
-                  <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Ejecutar Vite + JSON Server</li>
-                  <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Corregir validaciones</li>
-                  <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Guardar registros en db.json</li>
-                  <li><i class="bi bi-check2-circle" aria-hidden="true"></i> Documentar evidencias</li>
-                </ul>
+            <div class="col-lg-6 position-relative z-2">
+              <div class="hero-card" role="complementary" aria-label="Tareas del incremento semanal">
+                <div class="d-flex align-items-center gap-3 mb-4 pb-3 border-bottom border-light">
+                  <div style="width: 3.5rem; height: 3.5rem; background: rgba(255,255,255,0.2); border-radius: 1.2rem; display: grid; place-items: center; color: white; font-size: 1.8rem; flex-shrink: 0;">
+                    <i class="bi bi-lightning-fill" aria-hidden="true"></i>
+                  </div>
+                  <h2 class="h4 mb-0 fw-bold" style="color: white;">Tu Incremento</h2>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                  <div class="d-flex gap-3 opacity-transition">
+                    <div class="flex-shrink-0 mt-1">
+                      <div style="width: 1.8rem; height: 1.8rem; background: var(--color-accent); border-radius: 50%; display: grid; place-items: center; color: white; font-size: 0.9rem; font-weight: bold;">
+                        <i class="bi bi-check" aria-hidden="true"></i>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="mb-1 fw-bold" style="color: white;">Ejecutar Vite + JSON Server</p>
+                      <small style="color: rgba(255,255,255,0.8);">npm start en paralelo</small>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-3 opacity-transition">
+                    <div class="flex-shrink-0 mt-1">
+                      <div style="width: 1.8rem; height: 1.8rem; background: var(--color-accent); border-radius: 50%; display: grid; place-items: center; color: white; font-size: 0.9rem; font-weight: bold;">
+                        <i class="bi bi-check" aria-hidden="true"></i>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="mb-1 fw-bold" style="color: white;">Corregir Validaciones</p>
+                      <small style="color: rgba(255,255,255,0.8);">3 retos en src/js/validaciones.js</small>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-3 opacity-transition">
+                    <div class="flex-shrink-0 mt-1">
+                      <div style="width: 1.8rem; height: 1.8rem; background: var(--color-accent); border-radius: 50%; display: grid; place-items: center; color: white; font-size: 0.9rem; font-weight: bold;">
+                        <i class="bi bi-check" aria-hidden="true"></i>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="mb-1 fw-bold" style="color: white;">Guardar en db.json</p>
+                      <small style="color: rgba(255,255,255,0.8);">Persistencia y sincronización</small>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-3 opacity-transition">
+                    <div class="flex-shrink-0 mt-1">
+                      <div style="width: 1.8rem; height: 1.8rem; background: var(--color-accent); border-radius: 50%; display: grid; place-items: center; color: white; font-size: 0.9rem; font-weight: bold;">
+                        <i class="bi bi-check" aria-hidden="true"></i>
+                      </div>
+                    </div>
+                    <div>
+                      <p class="mb-1 fw-bold" style="color: white;">Documentar Evidencias</p>
+                      <small style="color: rgba(255,255,255,0.8);">Capturas en evidencias/pruebas/</small>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="productos" class="section-space" aria-labelledby="titulo-productos">
+      <section id="productos" class="section-space bg-light" aria-labelledby="titulo-productos">
         <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow text-primary">Catalogo</p>
-            <h2 id="titulo-productos">Productos y actividades de la feria</h2>
-            <p>Estos datos vienen desde <code>db.json</code>. Si JSON Server no esta activo, esta seccion mostrara un mensaje de error.</p>
+          <div class="section-heading text-center">
+            <div class="badge bg-primary bg-opacity-10 text-primary border border-primary mb-3 px-3 py-2">
+              <i class="bi bi-basket3-fill me-2" aria-hidden="true"></i>
+              Catálogo Digital
+            </div>
+            <h2 id="titulo-productos" class="display-6 fw-bold mb-3">Productos y Experiencias Rurales</h2>
+            <p class="lead text-muted mb-4">Descubre una selección cuidadosamente curada de productos locales, actividades educativas y experiencias auténticas de nuestras comunidades rurales.</p>
+            <div class="alert alert-info d-inline-flex align-items-center" role="note">
+              <i class="bi bi-info-circle me-2" aria-hidden="true"></i>
+              <span class="small">Los datos se cargan dinámicamente desde nuestra base de datos local (<code>JSON Server</code>)</span>
+            </div>
           </div>
-          <div class="row g-3 align-items-end mb-4">
+          <div class="row g-3 align-items-end mb-5">
             <div class="col-md-6 col-lg-4">
-              <label for="filtroCategoria" class="form-label">Filtrar por categoria</label>
-              <select id="filtroCategoria" class="form-select">
-                <option value="todas">Todas las categorias</option>
-                <option value="alimentos">Alimentos</option>
-                <option value="educacion">Educacion</option>
-                <option value="artesanias">Artesanias</option>
-                <option value="turismo">Turismo</option>
+              <label for="filtroCategoria" class="form-label fw-semibold">
+                <i class="bi bi-funnel me-2 text-primary" aria-hidden="true"></i>
+                Filtrar por categoría
+              </label>
+              <select id="filtroCategoria" class="form-select form-select-lg" aria-describedby="ayudaFiltro">
+                <option value="todas">🌟 Todas las categorías</option>
+                <option value="alimentos">🥕 Alimentos Frescos</option>
+                <option value="educacion">📚 Educación Rural</option>
+                <option value="artesanias">🎨 Artesanías Tradicionales</option>
+                <option value="turismo">🏞️ Turismo Experiencial</option>
               </select>
+              <div id="ayudaFiltro" class="form-text">Selecciona una categoría para ver productos específicos</div>
             </div>
             <div class="col-md-6 col-lg-4">
-              <button id="btnRecargarProductos" class="btn btn-outline-primary w-100" type="button">
-                <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Recargar catalogo
+              <button id="btnRecargarProductos" class="btn btn-outline-primary btn-lg w-100 fw-semibold" type="button" aria-describedby="ayudaRecargar">
+                <i class="bi bi-arrow-clockwise me-2" aria-hidden="true"></i>
+                Actualizar Catálogo
               </button>
+              <div id="ayudaRecargar" class="form-text">Sincronizar con la base de datos</div>
+            </div>
+            <div class="col-md-12 col-lg-4">
+              <div class="d-flex align-items-center justify-content-center justify-content-lg-end h-100">
+                <div class="text-center">
+                  <div class="fw-bold text-success" id="contadorProductos">Cargando...</div>
+                  <div class="small text-muted">productos disponibles</div>
+                </div>
+              </div>
             </div>
           </div>
           <div id="productosContainer" class="row g-4" aria-live="polite"></div>
         </div>
       </section>
 
-      <section id="registro" class="section-space bg-soft" aria-labelledby="titulo-registro">
+      <section id="registro" class="section-space" aria-labelledby="titulo-registro">
         <div class="container">
-          <div class="row g-4">
+          <div class="row g-5">
             <div class="col-lg-5">
-              <div class="section-heading sticky-lg-top guide-card">
-                <p class="eyebrow text-primary">Formulario</p>
-                <h2 id="titulo-registro">Registro de visitantes interesados</h2>
-                <p>
-                  La funcionalidad principal de esta entrega es registrar visitantes en JSON Server. Debes revisar, probar y mejorar las validaciones.
+              <div class="registration-guide sticky-lg-top">
+                <div class="badge bg-success bg-opacity-10 text-success border border-success mb-3 px-3 py-2">
+                  <i class="bi bi-person-heart me-2" aria-hidden="true"></i>
+                  Registro de Interés
+                </div>
+                <h2 id="titulo-registro" class="display-6 fw-bold mb-4">Únete a Nuestra Comunidad Rural</h2>
+                <p class="lead text-muted mb-4">
+                  Regístrate para recibir información personalizada sobre productos, eventos y actividades que coincidan con tus intereses rurales.
                 </p>
-                <div class="alert alert-info mb-0">
-                  <strong>Reto tecnico:</strong> revisa <code>src/js/validaciones.js</code> y corrige los TODO marcados en el codigo.
+                
+                <div class="benefits-list">
+                  <h3 class="h5 fw-bold mb-3 text-success">Beneficios de registrarte:</h3>
+                  <ul class="list-unstyled">
+                    <li class="d-flex align-items-start mb-2">
+                      <i class="bi bi-check-circle-fill text-success me-3 mt-1" aria-hidden="true"></i>
+                      <span>Notificaciones de productos frescos y temporada</span>
+                    </li>
+                    <li class="d-flex align-items-start mb-2">
+                      <i class="bi bi-check-circle-fill text-success me-3 mt-1" aria-hidden="true"></i>
+                      <span>Invitaciones exclusivas a eventos y talleres</span>
+                    </li>
+                    <li class="d-flex align-items-start mb-2">
+                      <i class="bi bi-check-circle-fill text-success me-3 mt-1" aria-hidden="true"></i>
+                      <span>Contacto directo con productores locales</span>
+                    </li>
+                    <li class="d-flex align-items-start mb-2">
+                      <i class="bi bi-check-circle-fill text-success me-3 mt-1" aria-hidden="true"></i>
+                      <span>Descuentos especiales en experiencias rurales</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="alert alert-success border-success" role="note">
+                  <div class="d-flex align-items-start">
+                    <i class="bi bi-shield-check text-success me-3 mt-1" aria-hidden="true"></i>
+                    <div>
+                      <strong>Privacidad Garantizada</strong>
+                      <p class="mb-0 small">Tus datos están seguros. Solo te contactaremos con información relevante a tus intereses seleccionados.</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
             <div class="col-lg-7">
-              <form id="formVisitante" class="card form-card" novalidate>
-                <div class="card-body p-4">
-                  <div class="row g-3">
-                    <div class="col-md-6">
-                      <label for="nombre" class="form-label">Nombre completo</label>
-                      <input type="text" id="nombre" name="nombre" class="form-control" autocomplete="name" required minlength="3" aria-describedby="ayudaNombre errorNombre" />
-                      <div id="ayudaNombre" class="form-text">Escribe nombres y apellidos. Minimo 3 caracteres.</div>
-                      <div id="errorNombre" class="invalid-feedback"></div>
-                    </div>
-
-                    <div class="col-md-6">
-                      <label for="correo" class="form-label">Correo electronico</label>
-                      <input type="email" id="correo" name="correo" class="form-control" autocomplete="email" required aria-describedby="ayudaCorreo errorCorreo" />
-                      <div id="ayudaCorreo" class="form-text">Ejemplo: nombre@correo.com</div>
-                      <div id="errorCorreo" class="invalid-feedback"></div>
-                    </div>
-
-                    <div class="col-md-6">
-                      <label for="telefono" class="form-label">Telefono de contacto</label>
-                      <input type="tel" id="telefono" name="telefono" class="form-control" inputmode="numeric" autocomplete="tel" required aria-describedby="ayudaTelefono errorTelefono" />
-                      <div id="ayudaTelefono" class="form-text">Debe contener 10 digitos. Ejemplo: 3001234567.</div>
-                      <div id="errorTelefono" class="invalid-feedback"></div>
-                    </div>
-
-                    <div class="col-md-6">
-                      <label for="interes" class="form-label">Interes principal</label>
-                      <select id="interes" name="interes" class="form-select" required aria-describedby="errorInteres">
-                        <option value="">Selecciona una opcion</option>
-                        <option value="alimentos">Alimentos</option>
-                        <option value="educacion">Educacion</option>
-                        <option value="artesanias">Artesanias</option>
-                        <option value="turismo">Turismo</option>
-                      </select>
-                      <div id="errorInteres" class="invalid-feedback"></div>
-                    </div>
-
-                    <div class="col-12">
-                      <label for="comentario" class="form-label">Comentario</label>
-                      <textarea id="comentario" name="comentario" class="form-control" rows="4" maxlength="180" aria-describedby="contadorComentario errorComentario"></textarea>
-                      <div class="d-flex justify-content-between gap-2">
-                        <div id="errorComentario" class="invalid-feedback d-block"></div>
-                        <div id="contadorComentario" class="form-text ms-auto">0/180</div>
+              <form id="formVisitante" class="registration-form" novalidate aria-describedby="form-description">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-success text-white py-3">
+                    <h3 class="h5 mb-0 fw-semibold">
+                      <i class="bi bi-person-plus-fill me-2" aria-hidden="true"></i>
+                      Formulario de Registro
+                    </h3>
+                    <p id="form-description" class="mb-0 small opacity-75">Completa todos los campos para registrar tu interés</p>
+                  </div>
+                  
+                  <div class="card-body p-4">
+                    <div class="row g-4">
+                      <div class="col-md-6">
+                        <div class="form-floating">
+                          <input type="text" id="nombre" name="nombre" class="form-control form-control-lg" placeholder="Tu nombre completo" autocomplete="name" required minlength="3" aria-describedby="ayudaNombre errorNombre" />
+                          <label for="nombre">
+                            <i class="bi bi-person me-2 text-muted" aria-hidden="true"></i>
+                            Nombre completo *
+                          </label>
+                        </div>
+                        <div id="ayudaNombre" class="form-text mt-2">
+                          <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                          Escribe tu nombre y apellidos (mínimo 3 caracteres)
+                        </div>
+                        <div id="errorNombre" class="invalid-feedback"></div>
                       </div>
-                    </div>
 
-                    <div class="col-12">
-                      <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="true" id="aceptaContacto" name="aceptaContacto" aria-describedby="errorAceptaContacto" />
-                        <label class="form-check-label" for="aceptaContacto">
-                          Autorizo que me contacten con informacion de la feria.
-                        </label>
-                        <div id="errorAceptaContacto" class="invalid-feedback d-block"></div>
+                      <div class="col-md-6">
+                        <div class="form-floating">
+                          <input type="email" id="correo" name="correo" class="form-control form-control-lg" placeholder="tu@correo.com" autocomplete="email" required aria-describedby="ayudaCorreo errorCorreo" />
+                          <label for="correo">
+                            <i class="bi bi-envelope me-2 text-muted" aria-hidden="true"></i>
+                            Correo electrónico *
+                          </label>
+                        </div>
+                        <div id="ayudaCorreo" class="form-text mt-2">
+                          <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                          Ejemplo: nombre@correo.com
+                        </div>
+                        <div id="errorCorreo" class="invalid-feedback"></div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <div class="form-floating">
+                          <input type="tel" id="telefono" name="telefono" class="form-control form-control-lg" placeholder="3001234567" inputmode="numeric" autocomplete="tel" required maxlength="10" aria-describedby="ayudaTelefono errorTelefono" />
+                          <label for="telefono">
+                            <i class="bi bi-telephone me-2 text-muted" aria-hidden="true"></i>
+                            Teléfono de contacto *
+                          </label>
+                        </div>
+                        <div id="ayudaTelefono" class="form-text mt-2">
+                          <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                          Exactamente 10 dígitos (Ej: 3001234567)
+                        </div>
+                        <div id="errorTelefono" class="invalid-feedback"></div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <div class="form-floating">
+                          <select id="interes" name="interes" class="form-select form-select-lg" required aria-describedby="errorInteres ayudaInteres">
+                            <option value="">Selecciona tu interés principal</option>
+                            <option value="alimentos">🥕 Alimentos Frescos y Orgánicos</option>
+                            <option value="educacion">📚 Educación y Talleres Rurales</option>
+                            <option value="artesanias">🎨 Artesanías Tradicionales</option>
+                            <option value="turismo">🏞️ Turismo y Experiencias Rurales</option>
+                          </select>
+                          <label for="interes">
+                            <i class="bi bi-heart me-2 text-muted" aria-hidden="true"></i>
+                            Interés principal *
+                          </label>
+                        </div>
+                        <div id="ayudaInteres" class="form-text mt-2">
+                          <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                          Selecciona el área que más te interesa
+                        </div>
+                        <div id="errorInteres" class="invalid-feedback"></div>
+                      </div>
+
+                      <div class="col-12">
+                        <div class="form-floating">
+                          <textarea id="comentario" name="comentario" class="form-control" placeholder="Cuéntanos sobre tus intereses específicos..." rows="4" maxlength="180" style="height: 120px;" aria-describedby="contadorComentario errorComentario ayudaComentario"></textarea>
+                          <label for="comentario">
+                            <i class="bi bi-chat-dots me-2 text-muted" aria-hidden="true"></i>
+                            Comentarios adicionales (opcional)
+                          </label>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-start mt-2">
+                          <div id="ayudaComentario" class="form-text">
+                            <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+                            Comparte detalles específicos sobre tus intereses
+                          </div>
+                          <div id="contadorComentario" class="form-text ms-auto fw-semibold">0/180</div>
+                        </div>
+                        <div id="errorComentario" class="invalid-feedback"></div>
+                      </div>
+
+                      <div class="col-12">
+                        <div class="form-check p-3 bg-light rounded border">
+                          <input class="form-check-input form-check-input-lg" type="checkbox" value="true" id="aceptaContacto" name="aceptaContacto" required aria-describedby="errorAceptaContacto ayudaContacto" />
+                          <label class="form-check-label fw-semibold" for="aceptaContacto">
+                            <i class="bi bi-shield-check text-success me-2" aria-hidden="true"></i>
+                            Autorizo el contacto para información relevante *
+                          </label>
+                          <div id="ayudaContacto" class="form-text mt-2 small">
+                            Solo te contactaremos con información relacionada a tus intereses seleccionados. 
+                            Puedes cancelar la suscripción en cualquier momento.
+                          </div>
+                          <div id="errorAceptaContacto" class="invalid-feedback"></div>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-                <div class="card-footer bg-white p-4 d-flex flex-wrap gap-2 justify-content-end">
-                  <button id="btnLimpiar" type="reset" class="btn btn-outline-secondary">Limpiar</button>
-                  <button type="submit" class="btn btn-primary">
-                    <i class="bi bi-send" aria-hidden="true"></i> Guardar registro
-                  </button>
+                  
+                  <div class="card-footer bg-white border-top-0 p-4">
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-end">
+                      <button id="btnLimpiar" type="reset" class="btn btn-outline-secondary btn-lg px-4" aria-describedby="ayudaLimpiar">
+                        <i class="bi bi-arrow-clockwise me-2" aria-hidden="true"></i>
+                        Limpiar Formulario
+                      </button>
+                      <button type="submit" class="btn btn-success btn-lg px-4 fw-semibold" aria-describedby="ayudaEnviar">
+                        <i class="bi bi-send-check me-2" aria-hidden="true"></i>
+                        Registrar Interés
+                      </button>
+                    </div>
+                    <div class="row mt-3">
+                      <div class="col-sm-6">
+                        <div id="ayudaLimpiar" class="form-text small">Borra todos los campos del formulario</div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div id="ayudaEnviar" class="form-text small">Guarda tu información en nuestra base de datos</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </form>
             </div>
@@ -171,63 +376,153 @@
         </div>
       </section>
 
-      <section id="panel" class="section-space" aria-labelledby="titulo-panel">
+      <section id="panel" class="section-space bg-light" aria-labelledby="titulo-panel">
         <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow text-primary">Dashboard</p>
-            <h2 id="titulo-panel">Panel de registros y resultados</h2>
-            <p>El panel se actualiza leyendo los registros guardados en JSON Server.</p>
-          </div>
-
-          <div class="row g-4">
-            <div class="col-lg-4">
-              <div class="metric-card">
-                <span class="metric-label">Total visitantes</span>
-                <strong id="totalVisitantes" class="metric-value">0</strong>
-              </div>
+          <div class="section-heading text-center">
+            <div class="badge bg-info bg-opacity-10 text-info border border-info mb-3 px-3 py-2">
+              <i class="bi bi-graph-up-arrow me-2" aria-hidden="true"></i>
+              Analytics Dashboard
             </div>
-            <div class="col-lg-4">
-              <div class="metric-card">
-                <span class="metric-label">Ultimo registro</span>
-                <strong id="ultimoRegistro" class="metric-value small-value">Sin datos</strong>
-              </div>
-            </div>
-            <div class="col-lg-4">
-              <div class="metric-card">
-                <span class="metric-label">Estado de API</span>
-                <strong id="estadoApi" class="metric-value small-value">Verificando...</strong>
-              </div>
+            <h2 id="titulo-panel" class="display-6 fw-bold mb-3">Panel de Control y Estadísticas</h2>
+            <p class="lead text-muted mb-4">Monitoreo en tiempo real de registros, intereses y actividad de la plataforma</p>
+            <div class="alert alert-info d-inline-flex align-items-center" role="status" aria-live="polite">
+              <i class="bi bi-database-check me-2" aria-hidden="true"></i>
+              <span class="small">Los datos se sincronizan automáticamente con JSON Server</span>
             </div>
           </div>
 
-          <div class="row g-4 mt-1">
-            <div class="col-lg-5">
-              <div class="card h-100">
-                <div class="card-body">
-                  <h3 class="h5">Intereses registrados</h3>
-                  <canvas id="graficoIntereses" aria-label="Grafico de visitantes por interes" role="img"></canvas>
+          <!-- Tarjetas de métricas principales -->
+          <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6">
+              <div class="metric-card bg-primary text-white">
+                <div class="d-flex align-items-center">
+                  <div class="metric-icon">
+                    <i class="bi bi-people-fill" aria-hidden="true"></i>
+                  </div>
+                  <div class="metric-content">
+                    <span class="metric-label">Total Visitantes</span>
+                    <strong id="totalVisitantes" class="metric-value">0</strong>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="col-lg-7">
-              <div class="card h-100">
-                <div class="card-body">
-                  <div class="d-flex flex-wrap justify-content-between gap-2 mb-3">
-                    <h3 class="h5 mb-0">Ultimos visitantes</h3>
-                    <button id="btnRecargarVisitantes" class="btn btn-sm btn-outline-primary" type="button">Actualizar tabla</button>
+            
+            <div class="col-lg-3 col-md-6">
+              <div class="metric-card bg-success text-white">
+                <div class="d-flex align-items-center">
+                  <div class="metric-icon">
+                    <i class="bi bi-clock-history" aria-hidden="true"></i>
                   </div>
+                  <div class="metric-content">
+                    <span class="metric-label">Último Registro</span>
+                    <strong id="ultimoRegistro" class="metric-value text-truncate">Sin datos</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+              <div class="metric-card bg-info text-white">
+                <div class="d-flex align-items-center">
+                  <div class="metric-icon">
+                    <i class="bi bi-server" aria-hidden="true"></i>
+                  </div>
+                  <div class="metric-content">
+                    <span class="metric-label">Estado de API</span>
+                    <strong id="estadoApi" class="metric-value">Verificando...</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6">
+              <div class="metric-card bg-warning text-dark">
+                <div class="d-flex align-items-center">
+                  <div class="metric-icon">
+                    <i class="bi bi-heart-fill" aria-hidden="true"></i>
+                  </div>
+                  <div class="metric-content">
+                    <span class="metric-label">Interés Popular</span>
+                    <strong id="interesPopular" class="metric-value">Calculando...</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráficos y tabla -->
+          <div class="row g-4">
+            <div class="col-lg-5">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                  <h3 class="h5 mb-0 fw-semibold text-primary">
+                    <i class="bi bi-pie-chart-fill me-2" aria-hidden="true"></i>
+                    Distribución de Intereses
+                  </h3>
+                  <p class="mb-0 small text-muted">Preferencias de los visitantes registrados</p>
+                </div>
+                <div class="card-body">
+                  <div class="chart-container position-relative">
+                    <canvas id="graficoIntereses" aria-label="Gráfico circular mostrando la distribución de intereses de visitantes" role="img"></canvas>
+                    <div id="noDataChart" class="chart-placeholder text-center text-muted" style="display: none;">
+                      <i class="bi bi-bar-chart display-4 opacity-25" aria-hidden="true"></i>
+                      <p class="mt-2">Aún no hay datos para mostrar</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-7">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div>
+                      <h3 class="h5 mb-0 fw-semibold text-primary">
+                        <i class="bi bi-table me-2" aria-hidden="true"></i>
+                        Registros Recientes
+                      </h3>
+                      <p class="mb-0 small text-muted">Visitantes registrados recientemente</p>
+                    </div>
+                    <button id="btnRecargarVisitantes" class="btn btn-outline-primary btn-sm fw-semibold" type="button" aria-describedby="ayudaActualizar">
+                      <i class="bi bi-arrow-clockwise me-2" aria-hidden="true"></i>
+                      Actualizar
+                    </button>
+                  </div>
+                  <div id="ayudaActualizar" class="visually-hidden">Actualizar la tabla con los últimos registros</div>
+                </div>
+                <div class="card-body p-0">
                   <div class="table-responsive">
-                    <table class="table align-middle">
-                      <caption class="visually-hidden">Tabla con visitantes registrados</caption>
-                      <thead>
+                    <table class="table table-hover align-middle mb-0">
+                      <caption class="visually-hidden">Tabla de visitantes registrados con su información de contacto e intereses</caption>
+                      <thead class="table-light">
                         <tr>
-                          <th scope="col">Nombre</th>
-                          <th scope="col">Interes</th>
-                          <th scope="col">Telefono</th>
-                          <th scope="col">Fecha</th>
+                          <th scope="col" class="fw-semibold text-dark">
+                            <i class="bi bi-person me-2 text-primary" aria-hidden="true"></i>
+                            Nombre
+                          </th>
+                          <th scope="col" class="fw-semibold text-dark">
+                            <i class="bi bi-heart me-2 text-danger" aria-hidden="true"></i>
+                            Interés
+                          </th>
+                          <th scope="col" class="fw-semibold text-dark">
+                            <i class="bi bi-telephone me-2 text-success" aria-hidden="true"></i>
+                            Teléfono
+                          </th>
+                          <th scope="col" class="fw-semibold text-dark">
+                            <i class="bi bi-calendar-event me-2 text-info" aria-hidden="true"></i>
+                            Fecha
+                          </th>
                         </tr>
                       </thead>
-                      <tbody id="tablaVisitantes"></tbody>
+                      <tbody id="tablaVisitantes">
+                        <tr>
+                          <td colspan="4" class="text-center py-4 text-muted">
+                            <i class="bi bi-hourglass-split me-2" aria-hidden="true"></i>
+                            Cargando registros...
+                          </td>
+                        </tr>
+                      </tbody>
                     </table>
                   </div>
                 </div>
@@ -237,22 +532,138 @@
         </div>
       </section>
 
-      <section id="requisitos" class="section-space bg-soft" aria-labelledby="titulo-requisitos">
+      <section id="requisitos" class="section-space" aria-labelledby="titulo-requisitos">
         <div class="container">
-          <div class="section-heading">
-            <p class="eyebrow text-primary">Entrega</p>
-            <h2 id="titulo-requisitos">Checklist de requisitos</h2>
-            <p>Usa esta lista para verificar tu entrega incremental. Tambien debes completar <code>docs/checklist-requisitos.md</code>.</p>
+          <div class="section-heading text-center">
+            <div class="badge bg-warning bg-opacity-10 text-warning border border-warning mb-3 px-3 py-2">
+              <i class="bi bi-clipboard-check me-2" aria-hidden="true"></i>
+              Control de Calidad
+            </div>
+            <h2 id="titulo-requisitos" class="display-6 fw-bold mb-3">Lista de Verificación Técnica</h2>
+            <p class="lead text-muted mb-4">Seguimiento del cumplimiento de requisitos técnicos y funcionales del proyecto</p>
+            <div class="alert alert-warning d-inline-flex align-items-center" role="note">
+              <i class="bi bi-exclamation-triangle-fill me-2" aria-hidden="true"></i>
+              <span class="small">Completa también el archivo <code>docs/checklist-requisitos.md</code> para tu entrega final</span>
+            </div>
           </div>
-          <div id="requisitosContainer" class="row g-3" aria-live="polite"></div>
+          
+          <div class="row justify-content-center">
+            <div class="col-lg-10">
+              <div class="card border-0 shadow-sm">
+                <div class="card-header bg-warning bg-opacity-10 py-3">
+                  <h3 class="h5 mb-0 fw-semibold text-warning-emphasis">
+                    <i class="bi bi-list-check me-2" aria-hidden="true"></i>
+                    Estado de Requisitos del Proyecto
+                  </h3>
+                  <p class="mb-0 small text-muted">Revisa cada elemento para asegurar una entrega completa</p>
+                </div>
+                <div class="card-body p-0">
+                  <div id="requisitosContainer" class="checklist-container" aria-live="polite" role="region" aria-label="Lista de requisitos del proyecto">
+                    <div class="text-center py-5 text-muted">
+                      <i class="bi bi-hourglass-split display-4 opacity-25" aria-hidden="true"></i>
+                      <p class="mt-2">Cargando requisitos desde la base de datos...</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-footer bg-light py-3">
+                  <div class="row align-items-center">
+                    <div class="col-md-6">
+                      <div class="progress" style="height: 8px;" aria-label="Progreso de cumplimiento de requisitos">
+                        <div id="progresoRequisitos" class="progress-bar bg-success" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                      <small class="text-muted mt-1 d-block">Progreso de cumplimiento: <span id="porcentajeRequisitos">0%</span></small>
+                    </div>
+                    <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                      <span class="badge bg-primary me-2" id="requisitosCumplidos">0</span>
+                      <span class="small text-muted">de</span>
+                      <span class="badge bg-secondary ms-2" id="requisitosTotal">0</span>
+                      <span class="small text-muted ms-1">requisitos cumplidos</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="app-footer py-4" role="contentinfo">
-      <div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
-        <span>Semana 14 - Taller practico con JSON Server</span>
-        <span>Usabilidad · Accesibilidad · Optimizacion · Validacion</span>
+    <footer class="app-footer bg-dark text-white py-5" role="contentinfo">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="d-flex align-items-center mb-3">
+              <i class="bi bi-geo-alt-fill text-success me-3 fs-3" aria-hidden="true"></i>
+              <div>
+                <h3 class="h5 mb-1 fw-bold">Feria Rural Digital</h3>
+                <p class="mb-0 small text-light opacity-75">Conectando comunidades rurales con el mundo digital</p>
+              </div>
+            </div>
+            <p class="text-light opacity-75 small mb-0">
+              Plataforma desarrollada para fortalecer la economía rural mediante tecnología accesible y conexiones auténticas.
+            </p>
+          </div>
+          
+          <div class="col-lg-3 col-md-6">
+            <h4 class="h6 fw-bold mb-3 text-success">Características Técnicas</h4>
+            <ul class="list-unstyled small">
+              <li class="mb-2">
+                <i class="bi bi-check-circle text-success me-2" aria-hidden="true"></i>
+                <span class="text-light opacity-75">Interfaz responsive y accesible</span>
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-check-circle text-success me-2" aria-hidden="true"></i>
+                <span class="text-light opacity-75">Base de datos local con JSON Server</span>
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-check-circle text-success me-2" aria-hidden="true"></i>
+                <span class="text-light opacity-75">Validación avanzada de formularios</span>
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-check-circle text-success me-2" aria-hidden="true"></i>
+                <span class="text-light opacity-75">Analytics en tiempo real</span>
+              </li>
+            </ul>
+          </div>
+          
+          <div class="col-lg-3 col-md-6">
+            <h4 class="h6 fw-bold mb-3 text-success">Tecnologías Utilizadas</h4>
+            <ul class="list-unstyled small">
+              <li class="mb-2">
+                <i class="bi bi-code-square text-info me-2" aria-hidden="true"></i>
+                <span class="text-light opacity-75">Vite + JavaScript ES6</span>
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-bootstrap text-primary me-2" aria-hidden="true"></i>
+                <span class="text-light opacity-75">Bootstrap 5 + Icons</span>
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-graph-up text-warning me-2" aria-hidden="true"></i>
+                <span class="text-light opacity-75">Chart.js para visualización</span>
+              </li>
+              <li class="mb-2">
+                <i class="bi bi-database text-success me-2" aria-hidden="true"></i>
+                <span class="text-light opacity-75">JSON Server API REST</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <hr class="border-secondary my-4" />
+        
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <p class="mb-0 small text-light opacity-75">
+              &copy; 2024 Feria Rural Digital. Proyecto educativo - Semana 14
+            </p>
+          </div>
+          <div class="col-md-6 text-md-end mt-2 mt-md-0">
+            <span class="badge bg-success me-2">Usabilidad</span>
+            <span class="badge bg-info me-2">Accesibilidad</span>
+            <span class="badge bg-warning me-2">Optimización</span>
+            <span class="badge bg-danger">Validación</span>
+          </div>
+        </div>
       </div>
     </footer>
 

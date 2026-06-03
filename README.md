@@ -50,6 +50,307 @@ Al finalizar, deberias poder:
 
 ---
 
+## 4. Estructura del proyecto
+
+```
+Semana14_Entrega_Incremental_JSON_Server/
+├── src/
+│   ├── js/
+│   │   ├── api.js              → Llamadas HTTP a JSON Server
+│   │   ├── app.js              → Lógica principal de la app
+│   │   ├── charts.js           → Gráfico de intereses
+│   │   ├── config.js           → Configuración (URL base)
+│   │   ├── ui.js               → Actualización de interfaz
+│   │   └── validaciones.js     → Validaciones de formulario
+│   └── css/
+│       └── styles.css          → Estilos personalizados
+├── docs/                        → DOCUMENTACIÓN COMPLETA
+│   ├── investigacion-previa.md → Conceptos teóricos
+│   ├── bitacora-bugs.md        → Registro de errores encontrados
+│   ├── checklist-requisitos.md → Validación de requisitos
+│   ├── informe-entrega.md      → Informe formal de entrega
+│   ├── guia-json-server.md     → Referencia técnica
+│   ├── guia-pruebas.md         → Protocolo de pruebas
+│   ├── mapa-requisitos.md      → Mapa de relaciones
+│   ├── rubrica.md              → Criterios de evaluación
+│   └── RESUMEN-DOCUMENTACION.md → Índice de documentación
+├── evidencias/                  → Capturas de pantalla
+│   ├── antes/                  → Estado inicial
+│   ├── despues/                → Estado final
+│   └── pruebas/                → Evidencia de pruebas
+├── scripts/
+│   ├── check-project.js        → Verificación de integridad
+│   └── reset-db.js             → Restaurar base de datos
+├── db.json                      → Base de datos JSON Server
+├── db.original.json             → Copia original de db.json
+├── index.html                   → Página principal
+├── package.json                 → Dependencias y scripts
+└── README.md                    → Este archivo
+```
+
+---
+
+## 5. Documentación - Por dónde empezar
+
+### 📚 Si eres estudiante ejecutando el proyecto:
+
+1. **Primero:** Lee [docs/investigacion-previa.md](docs/investigacion-previa.md)
+   - Entiende los conceptos básicos
+   
+2. **Segundo:** Lee [docs/guia-json-server.md](docs/guia-json-server.md)
+   - Aprende a usar JSON Server
+   
+3. **Tercero:** Ejecuta el proyecto con `npm run start`
+   - Sigue [docs/guia-pruebas.md](docs/guia-pruebas.md)
+   - Realiza todas las pruebas
+   
+4. **Cuarto:** Completa [docs/informe-entrega.md](docs/informe-entrega.md)
+   - Documenta tus cambios
+   - Guarda evidencias en carpeta `evidencias/`
+   
+5. **Finalmente:** Revisa [docs/checklist-requisitos.md](docs/checklist-requisitos.md)
+   - Verifica que todo esté cumplido
+
+### 📖 Si eres profesor evaluando:
+
+- Consulta [docs/rubrica.md](docs/rubrica.md) para criterios de evaluación
+- Revisa [docs/RESUMEN-DOCUMENTACION.md](docs/RESUMEN-DOCUMENTACION.md) para índice completo
+- Valida con [docs/checklist-requisitos.md](docs/checklist-requisitos.md)
+
+---
+
+## 6. Instalacion y ejecucion
+
+### Paso 1: Instalar dependencias
+
+```bash
+npm install
+```
+
+**Que hace:** Descarga todas las librerías necesarias (Vite, Bootstrap, JSON Server, etc.)
+
+### Paso 2: Ejecutar proyecto
+
+```bash
+npm run start
+```
+
+**Que hace:** Abre dos procesos simultáneamente:
+- **Vite:** Servidor en `http://localhost:5173`
+- **JSON Server:** API en `http://localhost:3001`
+
+### Paso 3: Abrir en navegador
+
+Abre en tu navegador:
+```
+http://localhost:5173
+```
+
+Deberías ver la página de "Feria Rural Digital" con:
+- Encabezado con navegación
+- Sección de productos
+- Formulario de registro
+- Panel con tabla y gráfico
+- Checklist de requisitos
+
+---
+
+## 7. Validaciones del formulario (Lo que debes cumplir)
+
+El formulario valida 6 campos:
+
+| Campo | Regla | Ejemplo válido | Ejemplo inválido |
+|---|---|---|---|
+| **Nombre** | Mínimo 3 caracteres, solo letras | "Ana Ruiz" | "An" o "Ana123" |
+| **Correo** | Formato de email | "ana@correo.com" | "ana" o "ana@.com" |
+| **Teléfono** | Exactamente 10 dígitos | "3001234567" | "123" o "30012345abc" |
+| **Interés** | Seleccionar uno | "alimentos" | (vacío) |
+| **Comentario** | Máximo 180 caracteres | "Texto corto" | Más de 180 caracteres |
+| **Autorización** | Debe estar marcado | ✓ Checkbox marcado | ☐ Sin marcar |
+
+---
+
+## 8. Comandos importantes
+
+```bash
+# Instalar dependencias
+npm install
+
+# Ejecutar Vite + JSON Server (RECOMENDADO)
+npm run start
+
+# Ejecutar solo Vite (puerto 5173)
+npm run dev
+
+# Ejecutar solo JSON Server (puerto 3001)
+npm run db
+
+# Verificar integridad del proyecto
+npm run check
+
+# Restaurar db.json a estado original
+npm run reset-db
+```
+
+---
+
+## 9. Pruebas que debes realizar
+
+Sigue [docs/guia-pruebas.md](docs/guia-pruebas.md) para realizar:
+
+- ✅ Prueba de ejecución
+- ✅ Prueba de carga de catálogo
+- ✅ Pruebas de validación (7 casos)
+- ✅ Prueba de guardado en JSON Server
+- ✅ Prueba del panel (tabla y gráfico)
+- ✅ Prueba responsive (mobile)
+- ✅ Prueba de consola (sin errores)
+- ✅ Verificación automatizada
+
+**Guarda capturas de cada prueba en `evidencias/pruebas/`**
+
+---
+
+## 10. Que documentar al finalizar
+
+Completa estos archivos ANTES de entregar:
+
+1. **[docs/investigacion-previa.md](docs/investigacion-previa.md)**
+   - Responde 8 preguntas teóricas
+   - Agrega fuentes consultadas
+
+2. **[docs/bitacora-bugs.md](docs/bitacora-bugs.md)**
+   - Registra errores encontrados
+   - Documenta soluciones aplicadas
+
+3. **[docs/checklist-requisitos.md](docs/checklist-requisitos.md)**
+   - Marca cada requisito como cumplido
+   - Agrega evidencia concreta para cada uno
+
+4. **[docs/informe-entrega.md](docs/informe-entrega.md)**
+   - Describe cambios realizados en HTML, CSS, JS
+   - Documenta validaciones implementadas
+   - Detalla pruebas realizadas
+   - Lista mejoras de usabilidad y accesibilidad
+
+---
+
+## 11. Carpeta de evidencias
+
+Guarda en `evidencias/`:
+
+```
+evidencias/
+├── antes/
+│   ├── pantalla-inicial.png
+│   ├── formulario-vacio.png
+│   └── consola-antes.png
+├── despues/
+│   ├── sitio-completo.png
+│   ├── tabla-actualizada.png
+│   └── grafico-datos.png
+└── pruebas/
+    ├── prueba-validacion-nombre.png
+    ├── prueba-validacion-correo.png
+    ├── prueba-validacion-telefono.png
+    ├── prueba-registro-exitoso.png
+    ├── prueba-json-server.png
+    ├── prueba-mobile.png
+    ├── prueba-consola.png
+    └── prueba-npm-check.png
+```
+
+---
+
+## 12. Retos opcionales para mejorar nota
+
+Si terminas todo lo anterior, intenta estos retos extra:
+
+1. **Reto de validación:** 
+   - Valida que el teléfono sea exactamente 10 dígitos (no más, no menos)
+   - Valida que comentario (si existe) tenga mínimo 10 caracteres
+
+2. **Reto de accesibilidad:**
+   - Agrega más etiquetas ARIA
+   - Mejora contraste de colores
+   - Prueba navegación solo con teclado
+
+3. **Reto de diseño:**
+   - Mejora animaciones del formulario
+   - Agrega iconos más descriptivos
+   - Personaliza paleta de colores
+
+4. **Reto de datos:**
+   - Filtra visitantes por interés en la tabla
+   - Exporta datos a CSV
+   - Agrega búsqueda en tiempo real
+
+---
+
+## 13. Solución de problemas
+
+### El sitio no carga en localhost:5173
+- Verifica que ejecutaste `npm run start`
+- Revisa que el puerto 5173 esté disponible
+- Intenta con `npm run dev` en otra terminal
+
+### JSON Server no responde
+- Verifica que `npm run db` esté corriendo en otra terminal
+- Revisa que el puerto 3001 esté disponible
+- Consulta [docs/guia-json-server.md](docs/guia-json-server.md)
+
+### Los datos no se guardan en db.json
+- Verifica que el método sea POST (no GET)
+- Revisa la estructura JSON en src/js/api.js
+- Comprueba que JSON Server esté ejecutándose
+
+### Errores en consola del navegador
+- Abre DevTools con F12
+- Revisa la pestaña Console
+- Documenta los errores en [docs/bitacora-bugs.md](docs/bitacora-bugs.md)
+
+---
+
+## 14. Cronograma sugerido
+
+| Día | Actividad |
+|---|---|
+| **Día 1** | Lee docs/investigacion-previa.md + guia-json-server.md |
+| **Día 2-3** | Ejecuta proyecto, sigue guia-pruebas.md |
+| **Día 4-5** | Implementa validaciones y mejoras |
+| **Día 6** | Completa documentación e informe |
+| **Día 7** | Revisa checklist y entrega |
+
+---
+
+## 15. Información importante
+
+- 📁 **Carpeta base:** `Semana14_Entrega_Incremental_JSON_Server/`
+- 🔧 **Tecnologías:** Vite, Bootstrap 5, JSON Server, Chart.js, SweetAlert2
+- 📱 **Responsive:** Mobile first, funciona en cualquier dispositivo
+- ♿ **Accesible:** WCAG AA compliance
+- 📚 **Documentación:** Completa en carpeta `docs/`
+- ✅ **Soporte:** Ver [docs/RESUMEN-DOCUMENTACION.md](docs/RESUMEN-DOCUMENTACION.md)
+
+---
+
+## 16. Próximos pasos
+
+1. Ejecuta `npm install`
+2. Ejecuta `npm run start`
+3. Abre `http://localhost:5173`
+4. Sigue [docs/guia-pruebas.md](docs/guia-pruebas.md)
+5. Completa la documentación
+6. ¡Entrega con confianza! 🎉
+
+---
+
+**¿Necesitas ayuda?** Revisa la carpeta `docs/` - ¡tiene la respuesta!
+
+**¿Tienes dudas?** Consulta [docs/RESUMEN-DOCUMENTACION.md](docs/RESUMEN-DOCUMENTACION.md) para navegar toda la documentación.
+
+---
+
 ## 4. Librerias que usa este proyecto
 
 Este proyecto utiliza varias herramientas profesionales. No debes memorizarlas todas de una vez, pero si debes entender para que sirve cada una.
