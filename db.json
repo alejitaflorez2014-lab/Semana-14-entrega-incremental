@@ -87,6 +87,16 @@
       "aceptaContacto": true,
       "fechaRegistro": "2026-06-03T13:24:56.076Z",
       "id": "v7gYP2hAgVY"
+    },
+    {
+      "nombre": "andres",
+      "correo": "andresalpeso@gmail.com",
+      "telefono": "3001234567",
+      "interes": "alimentos",
+      "comentario": "deseo alimentos frescos ",
+      "aceptaContacto": true,
+      "fechaRegistro": "2026-06-03T13:51:18.729Z",
+      "id": "F__nkdMFYOs"
     }
   ],
   "requisitos": [
